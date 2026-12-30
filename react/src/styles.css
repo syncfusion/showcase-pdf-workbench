@@ -1,0 +1,2700 @@
+/* ==========================================================================
+   Tokens
+
+   The light values are the default and the dark values override them. The
+   `e-dark-mode` class is placed on `<body>` by the app when the dark theme is
+   picked with the theme toggle.
+   ========================================================================== */
+
+:root {
+  /* Native scrollbars and form controls follow the theme as well. */
+  color-scheme: light;
+
+  --bg: #f4f6f8;
+  --bg-elevated: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-hover: #e9eef2;
+  --border: #d6dde3;
+  --border-strong: #b6c2cc;
+
+  --text: #16202a;
+  --text-muted: #5b6b78;
+  --text-faint: #8a98a4;
+
+  /* White text on the accent fill reads 4.88:1 (design-system: 4.5:1). */
+  --accent: #0c7f74;
+  --accent-strong: #0a6b62;
+  --accent-pressed: #085a52;
+  --accent-contrast: #ffffff;
+  --accent-light: #2dd4bf;
+  --accent-tint: #ccfbf1;
+  --accent-disabled: #99d6cf;
+
+  --danger: #d64545;
+  --success: #1f9254;
+  --warning: #b45309;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --rail-width: 76px;
+  --topbar-height: 56px;
+
+  /*
+   * Stacking order.
+
+   * The PDF Viewer renders its tooltips and popups in elements that are
+   * appended to the body. Those elements pick their z-index up from the
+   * stacking context of the app, so the app bar has to stay below them.
+   * The app bar therefore only uses a small value and never competes with
+   * the Syncfusion trial banner, which sits at 999999999.
+   */
+  --z-appbar: 20;
+  --z-overlay: 1000;
+  --z-toast: 1100;
+
+  --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body.e-dark-mode {
+  color-scheme: dark;
+
+  --bg: #111820;
+  --bg-elevated: #171f28;
+  --bg-panel: #1b232d;
+  --bg-hover: #202b36;
+  --border: #2a3641;
+  --border-strong: #3a4855;
+
+  --text: #f2f6f8;
+  --text-muted: #9aa9b6;
+  --text-faint: #6b7a88;
+
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-pressed: #0d9488;
+  --accent-contrast: #05201c;
+  --accent-light: #0f766e;
+  --accent-tint: #042f2e;
+  --accent-disabled: #134e4a;
+
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+}
+
+/*
+ * The Syncfusion primary colour follows the app accent, so the Switch, the
+ * viewer toolbar selections and the focus outlines use the teal accent
+ * instead of the theme's indigo. The block is declared on `:root` and on the
+ * dark body, so each theme resolves it against its own accent tokens.
+ */
+:root,
+body.e-dark-mode {
+  --color-sf-primary: var(--accent);
+  --color-sf-primary-text-color: var(--accent-contrast);
+  --color-sf-primary-light: var(--accent-light);
+  --color-sf-primary-lighter: var(--accent-tint);
+  --color-sf-primary-dark: var(--accent-strong);
+  --color-sf-primary-darker: var(--accent-pressed);
+  --color-sf-primary-bg-color: var(--accent);
+  --color-sf-primary-border-color: var(--accent);
+  --color-sf-primary-text: var(--accent-contrast);
+  --color-sf-primary-bg-color-hover: var(--accent-strong);
+  --color-sf-primary-border-color-hover: var(--accent-strong);
+  --color-sf-primary-text-hover: var(--accent-contrast);
+  --color-sf-primary-bg-color-pressed: var(--accent-pressed);
+  --color-sf-primary-border-color-pressed: var(--accent-pressed);
+  --color-sf-primary-text-pressed: var(--accent-contrast);
+  --color-sf-primary-bg-color-focus: var(--accent-strong);
+  --color-sf-primary-border-color-focus: var(--accent-strong);
+  --color-sf-primary-text-focus: var(--accent-contrast);
+  --color-sf-primary-bg-color-disabled: var(--accent-disabled);
+  --color-sf-primary-border-color-disabled: var(--accent-disabled);
+  --color-sf-primary-outline: var(--accent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+/* Focus ring for the Syncfusion controls used in the app shell. */
+.rail-item:focus-visible,
+.topbar-home:focus-visible,
+.compare-swap:focus-visible,
+.tile:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The primary Syncfusion buttons use the app accent colour. */
+.e-btn.e-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.e-btn.e-primary:hover,
+.e-btn.e-primary:focus {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.e-btn.e-primary:disabled,
+.e-btn.e-primary.e-disabled {
+  background: var(--bg-hover);
+  border-color: var(--bg-hover);
+  color: var(--text-faint);
+}
+
+/* ==========================================================================
+   Theme toggle
+   ========================================================================== */
+
+.theme-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text) !important;
+  background: var(--bg-hover) !important;
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+}
+
+.theme-toggle-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* On the start screen the toggle sits at the far end of the brand row. */
+.start-theme {
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Editor shell
+   ========================================================================== */
+
+.app.editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg);
+}
+
+.workspace {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.viewer-host {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* The viewer takes the room left below the Fill & Sign bar. */
+.viewer-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+/* The date picker sits exactly over the date field being filled in. */
+.date-field-picker {
+  position: absolute;
+  z-index: 20;
+}
+
+.date-field-picker .e-input-group,
+.date-field-picker .e-input-group.e-control-wrapper {
+  height: 100%;
+  margin: 0;
+}
+
+/* The viewer sets an inline 500px minimum, which would push it over the phone
+   rail when the Share-Safe bar is open; it fills the frame instead. */
+.viewer-frame > .e-pdfviewer,
+.viewer-frame .e-pv-main-container {
+  min-height: 0 !important;
+}
+
+.viewer-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Top bar
+   ========================================================================== */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--topbar-height);
+  padding: 0 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+  /*
+   * The app bar sits above the editor content but below the tooltips and
+   * popups of the PDF Viewer, which are appended to the body and take their
+   * z-index from the stacking context. A small value keeps the app bar from
+   * competing with them.
+   */
+  position: relative;
+  z-index: var(--z-appbar);
+}
+
+.topbar-home {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--accent) !important;
+  cursor: pointer;
+}
+
+.topbar-home:hover {
+  background: var(--bg-hover) !important;
+}
+
+.topbar-file {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.topbar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Unexported edits are marked in the warning colour. */
+.topbar-state.is-edited {
+  color: var(--text);
+}
+
+.topbar-state.is-edited .topbar-dot {
+  background: var(--warning);
+}
+
+.topbar-export {
+  margin-left: auto;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--accent) !important;
+  color: var(--accent-contrast) !important;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.topbar-export:hover {
+  background: var(--accent-strong) !important;
+}
+
+.topbar-export .e-btn-icon {
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   Rail
+   ========================================================================== */
+
+.rail {
+  background: var(--bg-elevated);
+  flex: 0 0 auto;
+}
+
+.rail-desktop {
+  width: var(--rail-width);
+  border-right: 1px solid var(--border);
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* The Syncfusion button renders the icon in a `.e-btn-icon` span followed by
+   the label as text. The icon span is forced to its own block so the icon
+   and the label stack vertically inside the column flex container. */
+.rail-item {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 10px 4px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.rail-item:hover {
+  color: var(--text);
+  background: none;
+}
+
+.rail-item.is-active {
+  color: var(--accent);
+  background: none;
+}
+
+.rail-item .e-btn-icon {
+  display: block !important;
+  width: auto !important;
+  height: 22px;
+  margin: 0 0 6px !important;
+  font-size: 18px;
+  line-height: 22px;
+  vertical-align: baseline;
+}
+
+.rail-item .e-spacer {
+  display: none;
+}
+
+.rail-icon {
+  display: inline-flex;
+}
+
+.rail-label {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.rail-group-start {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.rail-phone {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  height: 58px;
+  border-top: 1px solid var(--border);
+  padding: 0 4px;
+}
+
+.rail-phone .rail-item {
+  flex: 1 1 0;
+  justify-content: center;
+  padding: 6px 2px;
+}
+
+.rail-phone .rail-group-start {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 6px;
+}
+
+/* ==========================================================================
+   Start screen
+   ========================================================================== */
+
+.start {
+  height: 100%;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.start-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 40px;
+}
+
+.start-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  margin-bottom: 34px;
+}
+
+.start-brand-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.start-brand-name {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.start-title {
+  margin: 0 0 8px;
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.start-sub {
+  margin: 0 0 28px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.dropzone {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  padding: 34px 24px 30px;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone.is-dragging {
+  border-color: var(--accent);
+  background: var(--bg-panel);
+}
+
+.dropzone-upload {
+  display: inline-flex;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.dropzone-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dropzone-or {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.dropzone-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* The tiles reflow instead of squeezing, so the description always has
+   enough room and never leaves the card. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Six tiles: two even rows of three on a wide screen. */
+@media (min-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  /* The Syncfusion button sets white-space: nowrap, which stops the
+     description from wrapping, so it is reset here. */
+  white-space: normal !important;
+  padding: 16px 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius);
+  background: var(--bg-panel) !important;
+  color: var(--text) !important;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tile:hover {
+  border-color: var(--border-strong) !important;
+  background: var(--bg-hover) !important;
+}
+
+.tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--accent);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.tile-title {
+  font-size: 15px;
+  font-weight: 700;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+
+.tile-desc {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.35;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  /* Long descriptions break onto a second line and stay inside the tile. */
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.continue {
+  margin-top: 20px;
+  padding: 10px 16px !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-sm) !important;
+  background: transparent !important;
+  color: var(--accent) !important;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.start-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.start-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+}
+
+.start-trust .e-icons {
+  font-size: 14px;
+}
+
+.start-credit {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Overlays
+   ========================================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--bg);
+}
+
+.start-overlay {
+  overflow: auto;
+}
+
+/* ==========================================================================
+   Compare
+   ========================================================================== */
+
+.compare-overlay {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /*
+   * The overlay uses the regular overlay level. The tooltips and popups of
+   * the PDF Viewer take their z-index from the stacking context of the page,
+   * so they stay above this overlay as well.
+   */
+  z-index: var(--z-overlay);
+}
+
+.compare-setup {
+  margin: 0 auto;
+  padding: 26px 24px 40px;
+  width: 100%;
+  max-width: 1024px;
+  overflow: auto;
+}
+
+.compare-heading {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.compare-sub {
+  margin: 0 0 26px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+}
+
+.compare-slots {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr;
+  align-items: center;
+  gap: 0;
+}
+
+.compare-slot {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  padding: 22px 20px;
+  text-align: center;
+}
+
+.compare-slot.is-dragging {
+  border-color: var(--accent);
+}
+
+.compare-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/*
+ * The badges name the two documents. They are categories, not a status, so
+ * they use a neutral and an accent tone rather than red and green
+ * (design-system: "Never use green, amber or red for categories").
+ */
+.compare-badge-original {
+  background: var(--bg-hover);
+  color: var(--text-muted);
+}
+
+.compare-badge-modified {
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+}
+
+/*
+ * The badge and the upload icon both sit on their own line. The icon is an
+ * inline element, so the badge is given its own block to keep the two from
+ * ending up side by side.
+ */
+.compare-upload {
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+  margin: 0 auto 10px;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.compare-slot-title {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.compare-file-name {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compare-slot-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.compare-swap {
+  justify-self: center;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 50% !important;
+  background: var(--bg-panel) !important;
+  color: var(--text-muted) !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.compare-swap .e-btn-icon {
+  font-size: 16px;
+}
+
+.compare-swap:hover:not(:disabled) {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.compare-swap:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.compare-go {
+  display: flex !important;
+  margin: 26px auto 0;
+}
+
+/*
+ * The sample pair sits above the upload slots, so it is the first thing the
+ * reader sees. The card gives it the weight of a real option instead of a
+ * small link at the bottom.
+ */
+.compare-sample-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.compare-sample-icon {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 24px;
+}
+
+.compare-sample-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.compare-sample-text strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.compare-sample-text span {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.compare-sample-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.compare-setup-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.compare-setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.compare-close {
+  flex: 0 0 auto;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+}
+
+.compare-close:hover {
+  color: var(--text) !important;
+  background: var(--bg-hover) !important;
+}
+
+.compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.compare-result {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The PdfComparer fills the remaining space inside .compare-result. */
+#pdf-comparer {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+
+#pdf-comparer .e-pv-main-container,
+#pdf-comparer .e-pv-viewer-main-container,
+#pdf-comparer .e-pv-viewer-container {
+  height: 100% !important;
+}
+
+.compare-result-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  flex: 0 0 auto;
+  /* Same stacking level as the app bar, so it never hides a viewer popup. */
+  position: relative;
+  z-index: var(--z-appbar);
+}
+
+.compare-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.compare-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.compare-result-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Phone "More" sheet
+   ========================================================================== */
+
+/* ==========================================================================
+   Toast
+   ========================================================================== */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  max-width: min(90vw, 520px);
+  padding: 11px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 13.5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   Phone layout
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  .start-inner {
+    padding: 28px 16px 32px;
+  }
+
+  .start-title {
+    font-size: 26px;
+  }
+
+  .compare-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-sample-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .compare-sample-button {
+    width: 100%;
+  }
+
+  .compare-swap {
+    margin: 10px auto;
+    transform: rotate(90deg);
+  }
+
+  .compare-result-bar {
+    gap: 10px;
+  }
+
+  .compare-result-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .topbar-export span {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Syncfusion viewer overrides
+
+   The colours come from the app tokens so the viewer follows the operating
+   system colour scheme together with the rest of the app.
+   ========================================================================== */
+
+.e-pdf-viewer {
+  border: none;
+}
+
+.e-pv-toolbar {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.e-pv-content {
+  background: var(--bg);
+}
+
+.e-pv-secondary-toolbar {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.e-pv-navigation-pane {
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+}
+
+.e-pv-page-organizer-dialog {
+  background: var(--bg-panel);
+}
+
+.e-toast {
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Fill & Sign bar
+   ========================================================================== */
+
+.signbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.signbar-hint {
+  margin: 0;
+  flex: 1 1 240px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.signbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Share-Safe (Sanitize) bar
+   ========================================================================== */
+
+.sanitize {
+  flex: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.sanitize-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 12px 0;
+}
+
+.sanitize-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A step reads as a tab: the current one has the accent colour. */
+.sanitize-step.e-btn {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.sanitize-step.e-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.sanitize-private {
+  flex: 1 1 200px;
+  margin: 0;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.sanitize-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.sanitize-body {
+  padding: 8px 12px 10px;
+}
+
+.sanitize-hint {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sanitize-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sanitize-add {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sanitize-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sanitize-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.sanitize-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.sanitize-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sanitize-chip {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.sanitize-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.sanitize-chip button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sanitize-chip button:hover {
+  background: var(--bg-hover);
+}
+
+.sanitize-chip button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.sanitize-chip-term {
+  max-width: 260px;
+  padding: 4px 6px 4px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sanitize-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px 0 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.sanitize-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.sanitize-aside {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.sanitize-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sanitize-results {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.sanitize-results li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.sanitize-results .is-clear .e-icons {
+  color: var(--success);
+}
+
+.sanitize-results .is-found .e-icons {
+  color: var(--warning);
+}
+
+.sanitize-result-term {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Start screen: document chooser for a task tile
+   ========================================================================== */
+
+.tile.tile-feature {
+  border-color: var(--accent) !important;
+}
+
+.tile.is-active {
+  border-color: var(--accent) !important;
+  background: var(--bg-hover) !important;
+}
+
+.tile-chooser {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+}
+
+.tile-chooser-text {
+  flex: 1 1 200px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tile-chooser-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Confirm dialog
+   ========================================================================== */
+
+.confirm-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  /* Above the viewer's own dialogs, below the toast. */
+  z-index: calc(var(--z-toast) - 1);
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.confirm {
+  width: min(100%, 440px);
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.confirm-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.confirm-message {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Document properties dialog (shares the confirm overlay and title)
+   ========================================================================== */
+
+.props {
+  width: min(100%, 520px);
+  max-height: 100%;
+  overflow: auto;
+}
+
+/* Focused by script in the busy view, which has no button; not a control to mark. */
+.props:focus {
+  outline: none;
+}
+
+.props-lead {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.props-list {
+  margin: 0 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.props-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.props-row + .props-row {
+  border-top: 1px solid var(--border);
+}
+
+.props-row dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.props-row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.props-result {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.props-result-warn {
+  padding: 8px 12px;
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+}
+
+.props-note {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.props .confirm-actions {
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .props-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .signbar {
+    padding: 8px;
+  }
+
+  .signbar-hint {
+    flex-basis: 100%;
+  }
+}
+
+/* ==========================================================================
+   Onboarding (SPEC FR-ONBOARD): dashboard, detail, dialogs and step bars
+   ========================================================================== */
+
+.dash,
+.detail {
+  height: 100%;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.dash-inner,
+.detail-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.dash-head,
+.detail-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.dash-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+}
+
+.dash-brand-name {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dash-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.dash-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.dash-title {
+  margin: 0 0 6px;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.dash-sub {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.stat.e-card {
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  box-shadow: none;
+}
+
+.stat .e-card-header {
+  padding: 14px 16px 0;
+}
+
+.stat .e-card-content {
+  padding: 2px 16px 14px;
+}
+
+.stat .sig-progress {
+  margin-top: 6px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.stat-of {
+  color: var(--text-faint);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.e-card.stat .e-card-header .e-card-header-caption .e-card-sub-title.stat-label {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.dash-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  flex-wrap: wrap;
+}
+
+.segmented-block {
+  display: flex;
+  margin-bottom: 14px;
+}
+
+.segmented-block .segment {
+  flex: 1 1 0;
+}
+
+.segment {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segment:hover {
+  background: var(--bg-hover);
+}
+
+.segment.is-active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.segment:focus-visible,
+.e-listview .e-list-item:focus-visible,
+.who-chip:focus-visible,
+.link:focus-visible,
+.field-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.field-input.is-invalid {
+  border-color: var(--danger);
+}
+
+.dash-search {
+  width: min(100%, 280px);
+}
+
+@media (max-width: 640px) {
+  .dash-search {
+    width: 100%;
+  }
+}
+
+.e-btn.e-outline:not(:disabled):hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent-strong) !important;
+}
+
+/* The dashboard list is a Syncfusion ListView: the item is the clickable surface. */
+.e-listview.rows {
+  border: 0;
+  background: transparent;
+}
+
+.e-listview.rows .e-list-parent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.e-listview.rows .e-list-item {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  color: var(--text);
+  line-height: normal;
+  cursor: pointer;
+}
+
+.e-listview.rows .e-list-item.e-hover,
+.e-listview.rows .e-list-item:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.e-listview.rows .e-list-item.e-active,
+.e-listview.rows .e-list-item.e-focused {
+  border-color: var(--accent);
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.6fr) 100px minmax(0, 1fr) 132px 18px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 16px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  font-size: 14px;
+  font-weight: 700;
+  flex: none;
+}
+
+.avatar-lg {
+  width: 56px;
+  height: 56px;
+  font-size: 19px;
+}
+
+.row-main,
+.row-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.row-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.row-meta,
+.row-docs,
+.row-progress-text {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.row-name,
+.row-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row > .chip {
+  justify-self: end;
+}
+
+.row-go {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+}
+
+.chip-out {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+
+.chip-completed {
+  background: color-mix(in srgb, var(--success) 16%, transparent);
+  color: var(--success);
+}
+
+.dash-empty {
+  margin: 28px 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.dash-empty-card.e-card {
+  padding: 36px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: none;
+  text-align: center;
+}
+
+.dash-empty-card .e-card-header,
+.dash-empty-card .e-card-content,
+.dash-empty-card .e-card-actions {
+  padding: 0;
+}
+
+.dash-empty-card .e-card-header-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dash-empty-card .e-card-content p {
+  margin: 0 0 18px;
+  color: var(--text-muted);
+}
+
+.dash-empty-actions.e-card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-foot {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:disabled {
+  color: var(--text-faint);
+  cursor: default;
+}
+
+/* ---- dialog ---- */
+
+.dialog {
+  width: min(100%, 480px);
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.dialog-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.field-label {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+/* ---- onboarding detail ---- */
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.detail-head-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.detail-name {
+  margin: 0 0 3px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.detail-meta {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.detail-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.detail-head-side .sig-progress {
+  width: 160px;
+}
+
+.detail-progress {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel.e-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  box-shadow: none;
+}
+
+.panel > .e-card-header {
+  padding: 18px 20px 0;
+}
+
+.panel > .e-card-content {
+  padding: 0 20px 18px;
+}
+
+.panel-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.panel-sub {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.panel-empty,
+.hint {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.panel-danger > .e-card-content {
+  padding: 8px 12px;
+}
+
+.danger-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.docs,
+.people,
+.signers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.doc.e-card {
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  box-shadow: none;
+}
+
+.doc > .e-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 0;
+}
+
+.doc > .e-card-content {
+  padding: 10px 16px 0 48px;
+}
+
+.doc > .e-card-actions {
+  padding: 12px 16px 14px 48px;
+}
+
+.doc-icon {
+  display: inline-flex;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.doc .e-card-header-caption.doc-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.doc .e-card-header-title.doc-name {
+  overflow: hidden;
+  min-height: 0;
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc .e-card-sub-title.doc-meta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.signers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.signer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.signer-state {
+  color: var(--text-muted);
+}
+
+.signer.is-done .signer-state {
+  color: var(--success);
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--who, var(--accent));
+  flex: none;
+}
+
+.dot-lg {
+  width: 14px;
+  height: 14px;
+}
+
+.doc-actions.e-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sign-as {
+  border-color: var(--who, var(--border-strong)) !important;
+}
+
+.add-docs {
+  padding-top: 4px;
+}
+
+.e-listview.templates {
+  margin-bottom: 12px;
+  border: 0;
+  background: transparent;
+}
+
+.e-listview.templates .e-list-parent {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.e-listview.templates .e-list-item {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-panel);
+  color: var(--text);
+  line-height: normal;
+  cursor: pointer;
+}
+
+.e-listview.templates .e-list-item.e-hover,
+.e-listview.templates .e-list-item:hover,
+.e-listview.templates .e-list-item.e-active,
+.e-listview.templates .e-list-item.e-focused {
+  border-color: var(--accent);
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.template {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.template-plus {
+  display: inline-flex;
+  color: var(--accent);
+  font-size: 14px;
+  padding-top: 2px;
+}
+
+.template-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.template-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.template-desc {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.person-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.person-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.person-role {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.person-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.e-listview.timeline {
+  max-height: 340px;
+  margin: 0 0 10px;
+  overflow: auto;
+  border: 0;
+  background: transparent;
+}
+
+.e-listview.timeline .e-list-parent {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.e-listview.timeline .e-list-item {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  line-height: normal;
+  cursor: default;
+}
+
+.e-listview.timeline .e-list-item.e-hover,
+.e-listview.timeline .e-list-item:hover,
+.e-listview.timeline .e-list-item.e-active,
+.e-listview.timeline .e-list-item.e-focused {
+  background: transparent;
+  color: var(--text);
+}
+
+.event {
+  display: flex;
+  gap: 10px;
+}
+
+.event-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.event-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13px;
+}
+
+.event-doc {
+  color: var(--text-muted);
+}
+
+.event-time {
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+.stat .e-card-header,
+.stat .e-card-content,
+.panel > .e-card-header,
+.panel > .e-card-content,
+.doc > .e-card-header,
+.doc > .e-card-content,
+.doc > .e-card-actions,
+.dash-empty-card .e-card-header,
+.dash-empty-card .e-card-content,
+.dash-empty-card .e-card-actions {
+  border: 0;
+}
+
+.sig-progress {
+  width: 100%;
+  min-width: 0;
+}
+
+.sig-progress .e-progressbar {
+  display: block;
+}
+
+/* ---- step bars above the viewer ---- */
+
+.wbar {
+  flex: none;
+  padding: 8px 12px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.wbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 40px;
+}
+
+.wbar-wrap {
+  flex-wrap: wrap;
+}
+
+.wbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wbar-save,
+.wbar-progress {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.wbar-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 120px;
+}
+
+.wbar-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.wbar-hint.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.chips,
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.who-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.who-chip.is-active {
+  border-color: var(--who);
+  box-shadow: inset 0 0 0 1px var(--who);
+  font-weight: 700;
+}
+
+.who-count {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.palette-btn {
+  border-color: var(--who, var(--border-strong)) !important;
+}
+
+.assign {
+  min-width: 180px;
+}
+
+.wbar-selected {
+  min-height: 36px;
+}
+
+.topbar-spacer {
+  flex: 1 1 auto;
+}
+
+.start-back {
+  margin-left: 0;
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr) auto 18px;
+  }
+
+  .row-docs,
+  .row-progress {
+    display: none;
+  }
+
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dash-inner,
+  .detail-inner {
+    padding: 18px 14px 36px;
+  }
+
+  .dash-title {
+    font-size: 26px;
+  }
+
+  .detail-head {
+    flex-wrap: wrap;
+  }
+
+  .detail-head-side {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .signers,
+  .doc-actions {
+    margin-left: 0;
+  }
+
+  .wbar-label {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Send for signature from the editor (SPEC FR-PREPARE AC9) */
+.dialog-text {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dialog-text strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.dialog-actions-split {
+  align-items: center;
+}
+
+.dialog-actions-gap {
+  flex: 1 1 auto;
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick:hover {
+  border-color: var(--border-strong);
+}
+
+.pick.is-active {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.pick-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pick-name {
+  font-weight: 600;
+}
+
+.pick-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.avatar.avatar-sm {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+
+/* Seven tiles on the start screen: four and three on a wide screen. */
+@media (min-width: 1100px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Placing a field by clicking on the page (SPEC FR-PREPARE AC2) */
+.palette-btn.is-armed {
+  border-color: var(--who, var(--accent)) !important;
+  box-shadow: 0 0 0 2px var(--who, var(--accent));
+}
+
+.wbar-hint-armed {
+  color: var(--text);
+  font-weight: 600;
+}
+
+body.placing [id*="_pageDiv_"],
+body.placing [id*="_pageDiv_"] * {
+  cursor: crosshair !important;
+}
+
+/*
+ * The viewer's own dialogs for a field (Signature Properties) and for drawing a
+ * signature sit inside the viewer, so a short window clipped them at the top
+ * and bottom. They are laid over the whole window instead, kept within its
+ * height, and use the app font (the dialog title asks for Roboto, which is not
+ * loaded, and fell back to a serif face).
+ */
+.e-dlg-container:has(> #pdf-viewer_properties_window),
+.e-dlg-container:has(> #pdf-viewer_signature_window) {
+  position: fixed !important;
+  inset: 0;
+  z-index: 100000 !important;
+}
+
+#pdf-viewer_properties_window,
+#pdf-viewer_signature_window {
+  max-width: calc(100vw - 16px) !important;
+  max-height: calc(100vh - 16px) !important;
+  overflow: auto !important;
+}
+
+#pdf-viewer_properties_window .e-dlg-content,
+#pdf-viewer_signature_window .e-dlg-content {
+  overflow: auto;
+}
+
+#pdf-viewer_properties_window {
+  width: min(480px, calc(100vw - 16px)) !important;
+}
+
+/* The text keeps the app font; the icon glyphs keep the icon font. */
+#pdf-viewer_properties_window .e-dlg-header *:not([class*="e-icon"]),
+#pdf-viewer_properties_window .e-tab-header *:not([class*="e-icon"]),
+#pdf-viewer_signature_window .e-dlg-header *:not([class*="e-icon"]) {
+  font-family: inherit;
+}
